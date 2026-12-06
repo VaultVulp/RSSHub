@@ -61416,6 +61416,38 @@ export default {
   },
   "fanxinzhui": {
     "routes": {
+      "/episodelist/:id": {
+        "path": "/episodelist/:id",
+        "categories": [
+          "multimedia"
+        ],
+        "example": "/fanxinzhui/episodelist/2698",
+        "parameters": {
+          "id": "剧集 ID，可在剧集详情页 URL 中获取（例如 https://www.fanxinzhui.com/rr/2698 中的 2698）"
+        },
+        "features": {
+          "requireConfig": false,
+          "requirePuppeteer": false,
+          "antiCrawler": false,
+          "supportBT": true,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "radar": [
+          {
+            "source": [
+              "www.fanxinzhui.com/rr/:id"
+            ],
+            "target": "/episodelist/:id"
+          }
+        ],
+        "name": "剧集更新列表",
+        "maintainers": [
+          "dq19871123"
+        ],
+        "location": "episodelist.tsx",
+        "module": () => import('@/routes/fanxinzhui/episodelist.tsx')
+      },
       "/": {
         "path": "/",
         "name": "最近更新",
@@ -69115,6 +69147,64 @@ export default {
     "url": "hckrnews.com",
     "description": "An unofficial, alternative Hacker News interface that lists stories by the day they appeared, with top 10, top 20 and top 50% views.",
     "lang": "en"
+  },
+  "hdmuseum": {
+    "routes": {
+      "/news/:type": {
+        "path": "/news/:type",
+        "categories": [
+          "travel"
+        ],
+        "example": "/hdmuseum/news/notice",
+        "parameters": {
+          "type": "News type, supported values: `notice` (场馆公告), `dynamic` (馆内动态), `finance` (预决算公开)."
+        },
+        "name": "News",
+        "maintainers": [
+          "magazian"
+        ],
+        "radar": [
+          {
+            "source": [
+              "www.hdmuseum.cn/about/news/:type"
+            ],
+            "target": "/news/:type"
+          }
+        ],
+        "location": "news.ts",
+        "module": () => import('@/routes/hdmuseum/news.ts')
+      },
+      "/exhibition/:type": {
+        "path": "/exhibition/:type",
+        "categories": [
+          "travel"
+        ],
+        "example": "/hdmuseum/exhibition/temporary",
+        "parameters": {
+          "type": "Exhibition type, supported values: `permanent` (常设展览), `temporary` (临时展览), `review` (特色展览), `online` (网上展厅)."
+        },
+        "name": "Exhibition",
+        "maintainers": [
+          "magazian"
+        ],
+        "radar": [
+          {
+            "source": [
+              "www.hdmuseum.cn/exhibition/:type"
+            ],
+            "target": "/exhibition/:type"
+          }
+        ],
+        "location": "exhibition.tsx",
+        "module": () => import('@/routes/hdmuseum/exhibition.tsx')
+      }
+    },
+    "apiRoutes": {},
+    "name": "Handan Museum",
+    "url": "www.hdmuseum.cn",
+    "zh": {
+      "name": "邯郸市博物馆"
+    }
   },
   "hebeimuseum": {
     "routes": {
@@ -170401,36 +170491,6 @@ export default {
   },
   "zhihu": {
     "routes": {
-      "/hot/:category?": {
-        "path": "/hot/:category?",
-        "categories": [
-          "social-media"
-        ],
-        "example": "/zhihu/hot",
-        "view": 0,
-        "features": {
-          "requireConfig": [
-            {
-              "name": "ZHIHU_COOKIES",
-              "description": "",
-              "optional": true
-            }
-          ],
-          "requirePuppeteer": false,
-          "antiCrawler": true,
-          "supportBT": false,
-          "supportPodcast": false,
-          "supportScihub": false
-        },
-        "name": "热榜",
-        "maintainers": [
-          "nczitzk",
-          "pseudoyu",
-          "DIYgod"
-        ],
-        "location": "hot.ts",
-        "module": () => import('@/routes/zhihu/hot.ts')
-      },
       "/bookstore/newest": {
         "path": "/bookstore/newest",
         "categories": [
@@ -170878,6 +170938,37 @@ export default {
         "url": "daily.zhihu.com/*",
         "location": "daily-section.ts",
         "module": () => import('@/routes/zhihu/daily-section.ts')
+      },
+      "/hot/:category?": {
+        "path": "/hot/:category?",
+        "categories": [
+          "social-media"
+        ],
+        "example": "/zhihu/hot",
+        "view": 0,
+        "features": {
+          "requireConfig": [
+            {
+              "name": "ZHIHU_COOKIES",
+              "description": "A complete `d_c0` and `__zse_ck` cookie pair enables signed requests for the top 3 answers. Otherwise only question excerpts are returned.",
+              "optional": true
+            }
+          ],
+          "requirePuppeteer": false,
+          "antiCrawler": true,
+          "supportBT": false,
+          "supportPodcast": false,
+          "supportScihub": false
+        },
+        "name": "热榜",
+        "maintainers": [
+          "nczitzk",
+          "pseudoyu",
+          "DIYgod"
+        ],
+        "description": "`ZHIHU_COOKIES` 同时包含 `d_c0` 和 `__zse_ck` 时，通过签名请求获取每题前 3 条默认排序的回答，不要求 `z_c0`，无需浏览器。未配置完整 Cookie 或回答请求失败时保留问题摘要。",
+        "location": "hot.ts",
+        "module": () => import('@/routes/zhihu/hot.ts')
       },
       "/posts/:usertype/:id": {
         "path": "/posts/:usertype/:id",
